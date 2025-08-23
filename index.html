@@ -626,7 +626,7 @@
         </div>
         <div class="payment-line">
           <span class="payment-label">Номер телефона:</span>
-          <span class="payment-value" id="card-number">8 995 769 26 13</span>
+          <span class="payment-value" id="card-number">Скрыт</span>
         </div>
         <div class="payment-line">
           <span class="payment-label">Получатель:</span>
@@ -825,11 +825,6 @@
       }
       
       // Если открыто не через Telegram, показываем сообщение
-      if (!isTelegramWebApp && window === window.top) {
-        setTimeout(() => {
-          alert('💫 Магазин SNOOP STARS работает через Telegram Mini App. Откройте его через бота для полного функционала.');
-        }, 1000);
-      }
     }
 
     // Запускаем приложение после загрузки DOM
