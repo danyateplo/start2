@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SNOOP STARS</title>
+  <style>
+    /* Updated green theme */
+    :root {
+      --bg: #0a140f;
+      --card: #0d1912;
+      --card-2: #0b1510;
+      --border: #1e3a2a;
+      --muted: #8dd6a8;
+      --text: #e8f5ee;
+      --accent: #34C924;
+      --accent-2: #2cb020;
+      --pill: #142c1d;
+      --pill-border: #1c3a27;
+      --pill-hover: #183422;
+      --secondary-btn: #1a2c20;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    body {
+      background: radial-gradient(1200px 600px at 70% -10%, #1c3a27 0%, transparent 40%), var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .title {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: .2px;
+      color: #c6ffd9;
+      font-size: 22px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .form {
+      padding: 20px;
+    }
+
+    .label {
+      display: block;
+      margin: 0 0 10px;
+      color: #b4e8c8;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .label-small {
+      color: #a8dfbd;
+      font-size: 13px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .input {
+      position: relative;
+      border: 1px solid var(--border);
+      background: #0f2018;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--text);
+      font-size: 16px;
+      flex: 1;
+    }
+
+    .input--with-icon .input__icon {
+      color: #7dcc9a;
+      flex-shrink: 0;
+    }
+
+    .input--readonly {
+      opacity: .9;
+      background: rgba(15, 32, 24, 0.7);
+    }
+
+    .input .suffix {
+      color: #a8dfbd;
+      font-weight: 500;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: #d8f5e4;
+      font-size: 15px;
+    }
+
+    .checkbox input {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0 20px;
+    }
+
+    .grid--admin {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pill {
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      padding: 16px 8px;
+      text-align: center;
+      border-radius: 16px;
+      color: #c6f5d9;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover, .pill:active {
+      background: var(--pill-hover);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #0d1f12;
+      border-color: var(--accent);
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 0 20px;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .btn {
+      width: 100%;
+      border-radius: 14px;
+      padding: 16px;
+      background: #0f291c;
+      color: #d0f5de;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1f12;
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-btn);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #1c3224;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .caption {
+      color: #8dd6a8;
+      text-align: center;
+      font-size: 13px;
+      margin: 10px 0 0;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Стили для модального окна */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal.open {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal__content {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .modal__content h3 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      color: #c6ffd9;
+      font-weight: 700;
+    }
+
+    .modal__content p {
+      color: #b4e8c8;
+      margin: 0 0 24px;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .modal__content .btn {
+      margin: 0;
+      width: 100%;
+    }
+
+    .modal__content .btn:first-of-type {
+      margin-top: 0;
+    }
+
+    .btn.copied {
+      background: var(--accent);
+      color: #0d1f12;
+      border-color: var(--accent);
+    }
+
+    /* Анимация появления */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Стили для реквизитов оплаты */
+    .payment-details {
+      background: rgba(15, 32, 24, 0.5);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 0 0 20px;
+      border: 1px solid var(--border);
+    }
+
+    .payment-line {
+      display: flex;
+      margin-bottom: 12px;
+      font-size: 14px;
+      align-items: center;
+    }
+
+    .payment-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .payment-label {
+      color: #8dd6a8;
+      font-weight: 600;
+      text-align: left;
+      min-width: 120px;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+
+    .payment-value {
+      color: #d8f5e4;
+      font-weight: 500;
+      text-align: left;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    .payment-notice {
+      color: #8dd6a8;
+      font-size: 13px;
+      margin: 0 0 20px;
+      text-align: center;
+      line-height: 1.5;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    /* Адаптивность для мобильных устройств */
+    @media (max-width: 480px) {
+      .page {
+        padding: 12px;
+        align-items: flex-start;
+      }
+      
+      .payment-line {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 14px;
+        gap: 4px;
+      }
+      
+      .payment-label {
+        min-width: auto;
+        margin-right: 0;
+        margin-bottom: 2px;
+      }
+      
+      .payment-value {
+        width: 100%;
+      }
+
+      .card {
+        border-radius: 16px;
+      }
+      
+      .card__header {
+        padding: 16px 16px 14px;
+      }
+      
+      .title {
+        font-size: 20px;
+      }
+      
+      .form {
+        padding: 16px;
+      }
+      
+      .input {
+        padding: 12px 14px;
+      }
+      
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      
+      .pill {
+        padding: 14px 6px;
+        font-size: 15px;
+      }
+      
+      .cols {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      
+      .btn {
+        padding: 14px;
+        font-size: 15px;
+      }
+      
+      .modal {
+        padding: 16px;
+      }
+      
+      .modal__content {
+        padding: 20px;
+        max-width: 100%;
+      }
+      
+      .modal__content h3 {
+        font-size: 18px;
+        margin-bottom: 14px;
+      }
+      
+      .modal__content p {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .pill {
+        padding: 12px;
+      }
+    }
+
+    /* Улучшения для очень высоких устройств */
+    @media (min-height: 800px) {
+      .page {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    /* Анимации */
+    .pill, .btn, .icon-btn {
+      transition: all 0.2s ease;
+    }
+
+    /* Улучшение доступности */
+    @media (prefers-reduced-motion: reduce) {
+      .pill, .btn, .icon-btn {
+        transition: none;
+      }
+    }
+
+    /* Улучшение для темной темы */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #080f0b;
+        --card: #0b130e;
+        --card-2: #09110c;
+      }
+    }
+
+    /* Для планшетов и больших экранов */
+    @media (min-width: 768px) {
+      .page {
+        padding: 30px 20px;
+      }
+      
+      .card {
+        max-width: 450px;
+      }
+      
+      .modal__content {
+        max-width: 500px;
+      }
+    }
+
+    /* Для очень маленьких экранов (меньше 320px) */
+    @media (max-width: 320px) {
+      .form {
+        padding: 12px;
+      }
+      
+      .input {
+        padding: 10px 12px;
+      }
+      
+      .btn {
+        padding: 12px;
+      }
+      
+      .modal__content {
+        padding: 16px;
+      }
+    }
+
+    .pay-link {
+      text-decoration: none;
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="card__header">
+        <h1 class="title">SNOOP STARS</h1>
+        <button class="icon-btn" id="helpBtn" aria-label="Помощь">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm0 15a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm1.2-3.9-.63.45c-.43.32-.57.56-.57 1.2h-1.8c0-1.38.36-2 .99-2.46l.75-.54c.42-.3.66-.66.66-1.09 0-.82-.68-1.5-1.5-1.5s-1.5.68-1.5 1.5H7.5a3.5 3.5 0 0 1 7 0c0 1.02-.49 1.86-1.3 2.49Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="form">
+        <label class="label">Ваш Telegram username</label>
+        <div class="input input--with-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" class="input__icon">
+            <path fill="currentColor" d="M12 12a5 5 0 1 0 .001-10.001A5 5 0 0 0 12 12Zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5Z"/>
+          </svg>
+          <input id="username" type="text" placeholder="@username" />
+        </div>
+
+        <div class="label" style="margin-top: 20px;">Выберите пакет звёзд</div>
+        <div class="grid" id="tiers-grid">
+          <!-- buttons inserted by JS based on settings -->
+        </div>
+
+        <div class="cols">
+          <div class="col">
+            <div class="label-small">Количество звёзд</div>
+            <div class="input input--readonly">
+              <svg viewBox="0 0 24 24" width="18" height="18" class="input__icon">
+                <path fill="currentColor" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+              </svg>
+              <input id="starsCount" type="text" value="" placeholder="★ мин. 50" readonly />
+            </div>
+          </div>
+          <div class="col">
+            <div class="label-small">Сумма к оплате</div>
+            <div class="input input--readonly">
+              <input id="amount" type="text" value="0.00" readonly />
+              <div class="suffix">₽</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="payBtn" class="btn btn-primary" disabled>Перейти к оплате</button>
+
+        <p class="caption">После оплаты отправьте скриншот в Telegram для подтверждения</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal__content">
+      <h3>Оплата через Tinkoff</h3>
+      <p>Для получения звёзд произведите оплату по указанным реквизитам:</p>
+      
+      <div class="payment-details">
+        <div class="payment-line">
+          <span class="payment-label">Банк:</span>
+          <span class="payment-value" id="bank-name">Тинькофф</span>
+        </div>
+        <div class="payment-line">
+          <span class="payment-label">Номер телефона:</span>
+          <span class="payment-value" id="card-number">8 995 769 26 13</span>
+        </div>
+        <div class="payment-line">
+          <span class="payment-label">Получатель:</span>
+          <span class="payment-value" id="card-holder">Даниил Ш.</span>
+        </div>
+        <div class="payment-line">
+          <span class="payment-label">Сумма:</span>
+          <span class="payment-value" id="payment-sum">0.00 ₽</span>
+        </div>
+      </div>
+      
+      <p class="payment-notice">После оплаты обязательно отправьте скриншот чека в Telegram</p>
+      
+      <div class="modal-buttons">
+        <a id="tinkoff-link" class="btn btn-primary" target="_blank" rel="noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+            <path d="M12 0c-6.627 0-12 4.975-12 11.111 0 3.497 1.745 6.616 4.472 8.652v4.237l4.086-2.242c1.09.301 2.246.464 3.442.464 6.627 0 12-4.974 12-11.111 0-6.136-5.373-11.111-12-11.111zm5.797 17.305l-2.118-2.153-2.285 1.566-4.16-4.213 9.611-5.919-1.048 11.719z"/>
+          </svg>
+          Оплатить через Tinkoff
+        </a>
+        <a class="btn btn-secondary" id="contact-link" target="_blank" rel="noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+            <path d="M12 0c-6.627 0-12 4.975-12 11.111 0 3.497 1.745 6.616 4.472 8.652v4.237l4.086-2.242c1.09.301 2.246.464 3.442.464 6.627 0 12-4.974 12-11.111 0-6.136-5.373-11.111-12-11.111zm5.797 17.305l-2.118-2.153-2.285 1.566-4.16-4.213 9.611-5.919-1.048 11.719z"/>
+          </svg>
+          Написать в Telegram
+        </a>
+        <button class="btn" id="closeModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple settings loader (from localStorage or settings.json)
+    let SETTINGS = {
+      owner: 'https://t.me/danyarussian',
+      bank: 'Тинькофф',
+      cardNumber: '8 995 769 26 13',
+      cardHolder: 'Даниил Ш.',
+      prices: [{stars:50,price:70},{stars:100,price:140},{stars:200,price:280}],
+    };
+
+    const gridEl = () => document.querySelector('.grid');
+    const amountEl = () => document.getElementById('amount');
+    const starsEl = () => document.getElementById('starsCount');
+    const usernameEl = () => document.getElementById('username');
+    const payBtn = () => document.getElementById('payBtn');
+    const modal = () => document.getElementById('modal');
+    const contactLink = () => document.getElementById('contact-link');
+    const closeModal = () => document.getElementById('closeModal');
+    const tinkoffLink = () => document.getElementById('tinkoff-link');
+
+    let selected = 0;
+
+    async function loadSettings(){
+      try{
+        const local = localStorage.getItem('snoop-stars-settings');
+        if(local){ SETTINGS = JSON.parse(local); }
+        else{
+          const r = await fetch('settings.json'); 
+          if(r.ok){ SETTINGS = await r.json(); }
+        }
+      }catch(e){ console.warn('settings load error', e); }
+    }
+
+    function renderTiers(){
+      const g = gridEl(); 
+      if (!g) return;
+      
+      g.innerHTML = '';
+      SETTINGS.prices.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'pill';
+        btn.textContent = `${p.stars} ★`;
+        if(selected === p.stars) btn.classList.add('active');
+        btn.onclick = () => { 
+          selected = p.stars; 
+          updateSummary(); 
+          renderTiers(); 
+        };
+        g.appendChild(btn);
+      });
+    }
+
+    function generateTinkoffLink(amount, comment) {
+      // Очищаем номер телефона от пробелов и скобок
+      const cleanPhone = SETTINGS.cardNumber.replace(/[\s\(\)\-]/g, '');
+      
+      // Кодируем комментарий для URL
+      const encodedComment = encodeURIComponent(comment);
+      
+      // Формируем ссылку для Tinkoff
+      return `https://www.tbank.ru/cf/87PjfUAEOxi`;
+    }
+
+    function updateSummary(){
+      const tier = SETTINGS.prices.find(x => x.stars === selected);
+      if (starsEl()) starsEl().value = selected ? selected : '';
+      if (amountEl()) amountEl().value = tier ? (tier.price.toFixed(2)) : '0.00';
+      
+      const can = !!selected && !!usernameEl().value;
+      if (payBtn()) payBtn().disabled = !can;
+    }
+
+    function openModal(){
+      const tier = SETTINGS.prices.find(x => x.stars === selected);
+      const username = usernameEl().value;
+      
+      // Обновляем данные в модальном окне
+      document.getElementById('bank-name').textContent = SETTINGS.bank;
+      document.getElementById('card-number').textContent = SETTINGS.cardNumber;
+      document.getElementById('card-holder').textContent = SETTINGS.cardHolder;
+      document.getElementById('payment-sum').textContent = tier ? `${tier.price.toFixed(2)} ₽` : '0.00 ₽';
+      
+      // Формируем ссылку для Tinkoff
+      if (tinkoffLink()) {
+        tinkoffLink().href = generateTinkoffLink(tier.price, `Звёзды для ${username}`);
+      }
+      
+      // Формируем сообщение для администратора
+      const message = encodeURIComponent(`💫 Заказ звёзд SNOOP STARS
+
+👤 Покупатель: ${username}
+⭐ Количество звёзд: ${selected}
+💰 Сумма: ${tier.price} ₽
+
+Я оплатил(а) заказ, прилагаю скриншот подтверждения оплаты.`);
+      
+      if (contactLink()) contactLink().href = `${SETTINGS.owner}?text=${message}`;
+      
+      if (modal()) modal().classList.add('open');
+      
+      // Добавляем обработчик для закрытия по ESC
+      document.addEventListener('keydown', handleEscapeKey);
+      
+      // Предотвращаем прокрутку фонового контента
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalFunc(){
+      if (modal()) modal().classList.remove('open');
+      document.removeEventListener('keydown', handleEscapeKey);
+      
+      // Возвращаем возможность прокрутки
+      document.body.style.overflow = 'auto';
+    }
+
+    function handleEscapeKey(event) {
+      if (event.key === 'Escape') {
+        closeModalFunc();
+      }
+    }
+
+    function init(){
+      // Проверяем, открыто ли через Telegram WebApp
+      const isTelegramWebApp = typeof Telegram !== 'undefined' && Telegram.WebApp;
+      
+      // Telegram prefill if available
+      try{
+        if (isTelegramWebApp) {
+          Telegram.WebApp.ready();
+          Telegram.WebApp.expand();
+          const u = Telegram.WebApp.initDataUnsafe?.user?.username;
+          if(u){ 
+            if (usernameEl()) usernameEl().value = `@${u}`; 
+          }
+        }
+      }catch(e){ console.log('Telegram WebApp not available'); }
+
+      renderTiers(); 
+      updateSummary();
+      
+      // Добавляем обработчики событий
+      if (document.getElementById('helpBtn')) {
+        document.getElementById('helpBtn').onclick = () => alert('Выберите пакет звёзд, укажите ваш @username в Telegram, затем нажмите «Перейти к оплате». После оплаты отправьте скриншот чека администратору.');
+      }
+      
+      if (usernameEl()) {
+        usernameEl().addEventListener('input', updateSummary);
+      }
+      
+      if (payBtn()) {
+        payBtn().addEventListener('click', openModal);
+      }
+      
+      if (closeModal()) {
+        closeModal().addEventListener('click', closeModalFunc);
+      }
+      
+      // Закрытие модального окна при клике вне его
+      if (modal()) {
+        modal().addEventListener('click', (e) => {
+          if (e.target === modal()) {
+            closeModalFunc();
+          }
+        });
+      }
+      
+      // Если открыто не через Telegram, показываем сообщение
+      if (!isTelegramWebApp && window === window.top) {
+        setTimeout(() => {
+          alert('💫 Магазин SNOOP STARS работает через Telegram Mini App. Откройте его через бота для полного функционала.');
+        }, 1000);
+      }
+    }
+
+    // Запускаем приложение после загрузки DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSettings().then(init);
+    });
+
+    // Обработка изменения ориентации экрана
+    window.addEventListener('resize', () => {
+      // Перерисовываем элементы при изменении размера
+      renderTiers();
+    });
+  </script>
+</body>
+</html>
